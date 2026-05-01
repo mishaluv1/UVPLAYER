@@ -7,11 +7,31 @@ import manage from "../assets/manage.webp";
 import category from "../assets/category.png";
 import history from "../assets/history.png";
 
+const features = [
+  {
+    img: manage,
+    title: "Smart Organization",
+    text: "Group videos into structured categories instantly.",
+  },
+  {
+    img: category,
+    title: "Control Center",
+    text: "Full control over uploads, edits and management.",
+  },
+  {
+    img: history,
+    title: "Watch Intelligence",
+    text: "Track and revisit everything you watch.",
+  },
+];
+
 function Landing() {
   return (
-    <div className="text-white position-relative overflow-hidden">
-
-      {/* 🔥 BACKGROUND GLOW */}
+    <div
+      className="text-white position-relative overflow-hidden"
+      style={{ zIndex: 1 }}
+    >
+      {/* 🔥 BACKGROUND GLOW (NON-INTERACTIVE) */}
       <div
         style={{
           position: "absolute",
@@ -21,8 +41,11 @@ function Landing() {
           top: "-100px",
           left: "-100px",
           filter: "blur(60px)",
+          pointerEvents: "none",
+          zIndex: 0,
         }}
       />
+
       <div
         style={{
           position: "absolute",
@@ -32,11 +55,13 @@ function Landing() {
           bottom: "-120px",
           right: "-120px",
           filter: "blur(60px)",
+          pointerEvents: "none",
+          zIndex: 0,
         }}
       />
 
       {/* HERO */}
-      <div className="container min-vh-100 d-flex align-items-center">
+      <div className="container min-vh-100 d-flex align-items-center position-relative">
         <div className="row align-items-center w-100">
 
           {/* TEXT */}
@@ -59,6 +84,7 @@ function Landing() {
               <Link
                 to="/home"
                 className="btn btn-light px-4 py-2 rounded-pill fw-bold"
+                style={{ position: "relative", zIndex: 2 }}
               >
                 🚀 Start Now
               </Link>
@@ -66,6 +92,7 @@ function Landing() {
               <Link
                 to="/history"
                 className="btn btn-outline-light px-4 py-2 rounded-pill"
+                style={{ position: "relative", zIndex: 2 }}
               >
                 Watch History
               </Link>
@@ -89,29 +116,12 @@ function Landing() {
         </div>
       </div>
 
-      {/* FLOATING FEATURE CARDS */}
-      <div className="container py-5">
+      {/* FEATURES */}
+      <div className="container py-5 position-relative">
         <h2 className="text-center fw-bold mb-5">✨ Why UV Player?</h2>
 
         <div className="row g-4">
-
-          {[
-            {
-              img: manage,
-              title: "Smart Organization",
-              text: "Group videos into structured categories instantly.",
-            },
-            {
-              img: category,
-              title: "Control Center",
-              text: "Full control over uploads, edits and management.",
-            },
-            {
-              img: history,
-              title: "Watch Intelligence",
-              text: "Track and revisit everything you watch.",
-            },
-          ].map((item, i) => (
+          {features.map((item, i) => (
             <motion.div
               key={i}
               className="col-12 col-md-4"
@@ -126,10 +136,13 @@ function Landing() {
                   padding: "20px",
                   backdropFilter: "blur(12px)",
                   height: "100%",
+                  position: "relative",
+                  zIndex: 2,
                 }}
               >
                 <img
                   src={item.img}
+                  alt={item.title}
                   style={{
                     width: "100%",
                     height: "160px",
@@ -143,12 +156,11 @@ function Landing() {
               </div>
             </motion.div>
           ))}
-
         </div>
       </div>
 
-      {/* FINAL CTA SECTION */}
-      <div className="container py-5 text-center">
+      {/* CTA */}
+      <div className="container py-5 text-center position-relative">
         <div
           style={{
             padding: "60px",
@@ -156,6 +168,8 @@ function Landing() {
             background:
               "linear-gradient(135deg, rgba(0,198,255,0.2), rgba(123,47,247,0.2))",
             border: "1px solid rgba(255,255,255,0.1)",
+            position: "relative",
+            zIndex: 2,
           }}
         >
           <h2 className="fw-bold">Ready to Upgrade Your Workflow?</h2>
@@ -166,12 +180,12 @@ function Landing() {
           <Link
             to="/home"
             className="btn btn-light px-4 py-2 rounded-pill mt-3"
+            style={{ position: "relative", zIndex: 2 }}
           >
             Get Started 🚀
           </Link>
         </div>
       </div>
-
     </div>
   );
 }
